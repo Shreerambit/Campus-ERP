@@ -1,0 +1,156 @@
+html[data-progress] {
+  --tone: #8cbfff;
+  --depth: #264894;
+  --tempo: 18s;
+}
+html[data-progress='rising'] {
+  --tone: #66f4ce;
+  --depth: #066465;
+  --tempo: 9s;
+}
+html[data-progress='review'] {
+  --tone: #ffbc91;
+  --depth: #8a4148;
+  --tempo: 22s;
+}
+html[data-progress='attendance'] {
+  --tone: #ffd574;
+  --depth: #80491a;
+  --tempo: 26s;
+}
+html[data-progress='steady'] {
+  --tone: #cbb4ff;
+  --depth: #59429e;
+  --tempo: 16s;
+}
+html[data-progress] .aura div:first-child {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tone) 29%, transparent),
+    transparent
+  );
+  animation-duration: var(--tempo);
+}
+html[data-progress] .aura i {
+  background: var(--tone);
+}
+.learning-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: 26px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 100% 105%,
+      var(--depth, #264894),
+      transparent 76%
+    ),
+    linear-gradient(130deg, #091831, #182849);
+  color: white;
+  box-shadow: 0 12px 32px #0a235029;
+}
+.flow-field {
+  position: absolute;
+  inset: 0;
+  width: 110%;
+  height: 110%;
+  z-index: -1;
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 0.8;
+  opacity: 0.24;
+  animation: studyWave var(--tempo) ease-in-out infinite alternate;
+}
+@keyframes studyWave {
+  to {
+    transform: translate(-9%, -8%) scaleY(1.2);
+  }
+}
+.learning-dial {
+  position: relative;
+  flex: none;
+  width: clamp(110px, 13vw, 164px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+.learning-dial svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  stroke-width: 6;
+  fill: none;
+}
+.study-arc {
+  stroke: var(--tone);
+  filter: drop-shadow(0 0 5px var(--tone));
+  animation: studyFill 1.25s ease-out;
+}
+@keyframes studyFill {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+.learning-dial strong {
+  font-size: clamp(18px, 2vw, 27px);
+  letter-spacing: -0.04em;
+}
+.learning-dial small {
+  font-size: 11px;
+  color: white;
+}
+.learning-copy > span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--tone);
+}
+.learning-copy h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 4px 0;
+}
+.learning-copy b,
+.learning-copy p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: white;
+}
+.learning-copy button {
+  background: var(--tone);
+  color: #112140;
+  border-radius: 14px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 13px;
+}
+@media (max-width: 540px) {
+  .learning-panel {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-arc,
+  .flow-field,
+  html[data-progress] .aura div:first-child {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .learning-copy p {max-width: 29ch; margin-inline:auto;}
+  .learning-panel {scroll-margin-block: 100px;}
+}
